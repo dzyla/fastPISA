@@ -3,7 +3,9 @@
 
     python examples/make_figures.py            # -> docs/figures/*.png
 
-Everything here is offline: the scatter plots come from
+Everything here is offline: the blind-benchmark panels come from
+``tests/data/reference/blind_benchmark.json.gz`` (2000 entries, every matched
+interface's area and dG, PISA's vs ours); the calibration scatter plots from
 ``tests/data/calibration/features.json.gz`` (6.9k interfaces, PISA's values
 vs ours) and ``residue_fit.json.gz`` (119k residues); the contact-map and
 H-bond panels run fastPISA on the committed 1brs reference structure.
@@ -80,6 +82,54 @@ def fig_energetics(F):
     print("wrote", path)
     print(f"  polymer dG: {mp}")
     return path
+
+
+def fig_blind():
+    """The 2000-entry blind crystal-mode benchmark, from its committed record."""
+    import gzip
+    import json
+    path = os.path.join(os.path.dirname(os.path.dirname(OUT)), "tests", "data", "reference",
+                        "blind_benchmark.json.gz")
+    with gzip.open(path, "rt") as fh:
+        rec = json.load(fh)
+    m = rec["measured"]
+    rows = np.array([r for e in rec["entries"] for r in e["rows"]], float)
+    secs = np.array([e["seconds"] for e in rec["entries"] if e.get("seconds") is not None], float)
+    area_ref, area, dg_ref, dg = rows.T
+    big = area_ref > 100
+    rel = np.abs(area - area_ref)[big] / area_ref[big]
+    derr = np.abs(dg - dg_ref)
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.8))
+    axes[0].hexbin(area_ref[big], area[big], gridsize=70, bins="log", cmap="Blues",
+                   xscale="log", yscale="log", extent=(2, 4, 2, 4))
+    axes[0].plot([100, 1e4], [100, 1e4], "k--", lw=1, alpha=0.6)
+    axes[0].set_xlim(100, 1e4)
+    axes[0].set_ylim(100, 1e4)
+    _style(axes[0], "PISA interface area (A$^2$)", "fastPISA",
+           f"Interface area, {big.sum():,} interfaces > 100 A$^2$\n"
+           f"median |rel. err| {np.median(rel):.2%}, {np.mean(rel <= 0.05):.1%} within 5%")
+    axes[1].hexbin(dg_ref, dg, gridsize=70, bins="log", cmap="Blues", extent=(-40, 10, -40, 10))
+    _identity(axes[1], -40, 10)
+    _style(axes[1], "PISA $\\Delta G_{solv}$ (kcal/mol)", "fastPISA",
+           f"Solvation energy, {len(dg):,} interfaces\n"
+           f"r = {np.corrcoef(dg, dg_ref)[0, 1]:.4f}, median |err| = {np.median(derr):.3f}, "
+           f"{np.mean(derr < 1):.1%} within 1 kcal/mol")
+    axes[2].hist(np.clip(secs, 0, 30), bins=60, color=POLY_C)
+    axes[2].axvline(np.median(secs), color="k", ls="--", lw=1)
+    _style(axes[2], "wall-clock per entry (s; > 30 s clipped)", "entries",
+           f"Runtime, crystal mode, {len(secs):,} entries\n"
+           f"median {np.median(secs):.1f} s, total {secs.sum() / 3600:.1f} h")
+    fig.suptitle(f"Blind benchmark vs original PISA -- {m['n_entries']:,} PDB entries none of which "
+                 f"informed a constant; {m['matched']:,} / {m['n_reference']:,} PISA interfaces "
+                 f"found ({m['match_rate']:.2%})", fontsize=11)
+    fig.tight_layout()
+    out = os.path.join(OUT, "blind_benchmark_vs_pisa.png")
+    fig.savefig(out, dpi=130)
+    print("wrote", out)
+    print(f"  blind: area {np.median(rel):.2%}, dG r {np.corrcoef(dg, dg_ref)[0, 1]:.4f}, "
+          f"median |err| {np.median(derr):.3f}, runtime median {np.median(secs):.1f} s")
+    return out
 
 
 def fig_residues(rows):
@@ -195,7 +245,7 @@ def fig_contact_map():
     from fastpisa.reference.bonds_audit import audit_entry
     aud = [a for a in audit_entry("1brs") if a["pair"] == "A+D"][0]
     hb, sb = aud["hb"], aud["sb"]
-    ax2.set_title(f"{iface.number_hydrogen_bonds} H-bonds, {iface.number_salt_bridges} salt bridges  |  "
+    ax2.set_title(f"{iface.number_hydrogen_bonds} H-bonds, {iface.number_salt_bridges} salt bridges\n"
                   f"vs PISA's list: H-bonds {hb['n_matched']}/{hb['n_ref']} matched, "
                   f"salt bridges {sb['n_matched']}/{sb['n_ref']}", fontsize=10)
     fig.suptitle(f"{iface!r}", fontsize=9)
@@ -211,6 +261,7 @@ def main():
     rows = load_residue_fit_rows()
     if not F or not rows:
         sys.exit("calibration tables missing")
+    fig_blind()
     fig_energetics(F)
     fig_residues(rows)
     fig_ligands(F)
