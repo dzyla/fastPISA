@@ -65,9 +65,14 @@ def test_a_licence_file_exists_and_matches_the_declared_licence():
     # mixed case; its upper-case title would mean the wrong text.
     assert _OLD_LICENCE not in text
     assert re.search(r"Copyright \(c\) \d{4}", text), "no copyright line"
-    head = text[:text.index("GNU GENERAL PUBLIC LICENSE")]
-    assert "SPDX-License-Identifier: GPL-3.0-or-later" in head
-    assert "either version 3 of the License, or" in " ".join(head.split())
+    # The licence text comes first and the project's notice after it: a
+    # notice above the text drops GitHub's licence detection (licensee)
+    # below its match threshold, and the repository then shows "Other".
+    assert text.lstrip().startswith("GNU GENERAL PUBLIC LICENSE")
+    tail = text[text.index("END OF TERMS AND CONDITIONS"):]
+    assert "SPDX-License-Identifier: GPL-3.0-or-later" in tail
+    assert "Copyright (c) 2026 Dawid Zyla" in tail
+    assert "either version 3 of the License, or" in " ".join(tail.split())
 
 
 def test_the_licence_text_is_the_unmodified_gpl():

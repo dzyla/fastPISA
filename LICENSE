@@ -1,45 +1,3 @@
-fastPISA — local reproduction of the CCP4/PDBe PISA interface analysis,
-with a COCOMAPS 2.0 contact-map mode.
-
-Copyright (c) 2026 Dawid Zyla
-
-SPDX-License-Identifier: GPL-3.0-or-later
-
-This program is free software: you can redistribute it and/or modify it
-under the terms of the GNU General Public License as published by the Free
-Software Foundation, either version 3 of the License, or (at your option)
-any later version.
-
-This program is distributed in the hope that it will be useful, but
-WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
-Public License for more details.
-
-You should have received a copy of the GNU General Public License along
-with this program. If not, see <https://www.gnu.org/licenses/>.
-
-
-NOTES
------
-
-In plain terms, and without replacing anything the licence text below says:
-you may use, study, run, modify and share this software freely, including
-commercially. If you distribute it, or a modified version, you must do so
-under this same licence and make the corresponding source available.
-
-Dependencies are compatible with this choice: numpy and scipy are BSD,
-freesasa is MIT, gemmi is MPL-2.0. The PISA algorithm itself is the work of
-Krissinel & Henrick (J. Mol. Biol. 372:774-797, 2007); this is an
-independent reimplementation and carries no CCP4 code.
-
-If you use fastPISA to produce published results, please cite it; the
-record is in CITATION.cff. This is a request, not a condition of the
-licence.
-
-The complete GNU General Public License version 3 follows.
-
-===============================================================================
-
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
@@ -714,3 +672,45 @@ may consider it more useful to permit linking proprietary applications with
 the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
+
+===============================================================================
+
+NOTICE FOR THIS PROGRAM
+
+fastPISA — local reproduction of the CCP4/PDBe PISA interface analysis,
+with a COCOMAPS 2.0 contact-map mode.
+
+Copyright (c) 2026 Dawid Zyla
+
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+Public License for more details.
+
+You should have received a copy of the GNU General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+NOTES
+-----
+
+In plain terms, and without replacing anything the licence text above says:
+you may use, study, run, modify and share this software freely, including
+commercially. If you distribute it, or a modified version, you must do so
+under this same licence and make the corresponding source available.
+
+Dependencies are compatible with this choice: numpy and scipy are BSD,
+freesasa is MIT, gemmi is MPL-2.0. The PISA algorithm itself is the work of
+Krissinel & Henrick (J. Mol. Biol. 372:774-797, 2007); this is an
+independent reimplementation and carries no CCP4 code.
+
+If you use fastPISA to produce published results, please cite it; the
+record is in CITATION.cff. This is a request, not a condition of the
+licence.
