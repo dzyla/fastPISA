@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Dawid Zyla. Part of fastPISA.
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Fetch and parse original-PISA reference data from the EBI PISA service.
 
 The EBI PDBe PISA CGI (``https://www.ebi.ac.uk/pdbe/pisa/cgi-bin/``) exposes

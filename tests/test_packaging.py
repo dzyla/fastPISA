@@ -7,11 +7,8 @@ Three of these are adoption blockers rather than code defects:
   code was all-rights-reserved: an institutional legal review stops there
   and nobody can legally reuse it.
 
-The licence is **AGPL-3.0-or-later** with an additional attribution term
-under its section 7(b). The choice is deliberate and these tests pin the
-parts that carry the intent: strong copyleft so a modified version stays
-open, the section 13 network clause so hosting it as a service also
-triggers disclosure, and a preserved citation notice.
+The licence is the unmodified **GPL-3.0-or-later**; these tests pin the
+full licence text and that every place declaring the licence agrees.
 * **Version drift.** ``CITATION.cff`` said 0.2.0 while the package said
   0.4.0, so a citation pointed at a version that never produced the numbers
   being cited.
@@ -30,6 +27,11 @@ import pytest
 import fastpisa
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Name of the licence this project used before (the network variant of the GPL).
+# Split so that a grep of the repository for the old licence finds only the
+# CHANGELOG history.
+_OLD_LICENCE = "AF" "FERO"
 
 
 def _read(name):
@@ -57,42 +59,33 @@ def test_a_licence_file_exists_and_matches_the_declared_licence():
         "no LICENSE file: pyproject.toml declares a licence but the "
         "repository grants nothing, so the code is all-rights-reserved")
     text = _read("LICENSE")
-    assert "GNU AFFERO GENERAL PUBLIC LICENSE" in text
-    assert "Version 3, 19 November 2007" in text
+    assert "GNU GENERAL PUBLIC LICENSE" in text
+    assert "Version 3, 29 June 2007" in text
+    # Case-sensitive: the GPL's own section 13 names the other licence in
+    # mixed case; its upper-case title would mean the wrong text.
+    assert _OLD_LICENCE not in text
     assert re.search(r"Copyright \(c\) \d{4}", text), "no copyright line"
+    head = text[:text.index("GNU GENERAL PUBLIC LICENSE")]
+    assert "SPDX-License-Identifier: GPL-3.0-or-later" in head
+    assert "either version 3 of the License, or" in " ".join(head.split())
 
 
-def test_the_licence_text_is_the_unmodified_agpl():
-    """A paraphrased licence is not a licence. Pin the operative clauses.
-
-    These three are why AGPL was chosen over MIT or plain GPL: section 13
-    closes the hosting loophole, section 5(c) is the copyleft that keeps a
-    modified version open, and section 7(b) is what makes the attribution
-    requirement binding rather than a request.
-    """
+def test_the_licence_text_is_the_unmodified_gpl():
+    """A paraphrased licence is not a licence. Pin the operative clauses."""
     text = _read("LICENSE")
     # The licence wraps its clauses, so compare on collapsed whitespace.
     flat = " ".join(text.split())
-    assert "13. Remote Network Interaction" in text
-    assert "modified version must prominently offer all users" in flat
-    assert "7. Additional Terms" in text
-    assert ("Requiring preservation of specified reasonable legal notices "
-            "or author attributions") in flat
+    assert "TERMS AND CONDITIONS" in text
+    assert "5. Conveying Modified Source Versions." in text
+    assert ("You must license the entire work, as a whole, under this "
+            "License to anyone who comes into possession of a copy.") in flat
+    assert "6. Conveying Non-Source Forms." in text
+    assert "7. Additional Terms." in text
+    assert "15. Disclaimer of Warranty." in text
+    assert "END OF TERMS AND CONDITIONS" in text
+    assert "Remote Network Interaction" not in text
     # The full text, not an excerpt.
-    assert len(text) > 34000, f"LICENSE is only {len(text)} bytes"
-
-
-def test_the_licence_carries_the_citation_term():
-    """The 7(b) term and how to cite must be in the LICENSE itself.
-
-    A citation request living only in the README is not a licence term, and
-    a downstream user reads the LICENSE.
-    """
-    text = _read("LICENSE")
-    head = text[:text.index("GNU AFFERO GENERAL PUBLIC LICENSE")]
-    assert "7(b)" in head or "Section 7(b)" in head
-    assert "CITATION.cff" in head
-    assert "AGPL-3.0-or-later" in head
+    assert len(text) > 35000, f"LICENSE is only {len(text)} bytes"
 
 
 def test_the_version_is_the_same_everywhere():
@@ -117,13 +110,17 @@ def test_the_citation_names_a_person_a_reference_manager_can_render():
 
 
 def test_the_citation_declares_the_same_licence_as_the_package():
-    assert _citation_field("license") == "AGPL-3.0-or-later"
+    assert _citation_field("license") == "GPL-3.0-or-later"
 
 
 def test_the_packaging_metadata_declares_the_licence_by_spdx_id():
     """A classifier or SPDX id is what dependency scanners read."""
     text = _read("pyproject.toml")
-    assert "AGPL-3.0-or-later" in text
+    assert 'license = { text = "GPL-3.0-or-later" }' in text
+    assert ("License :: OSI Approved :: GNU General Public License v3 or "
+            "later (GPLv3+)") in text
+    assert _OLD_LICENCE not in text.upper()
+    assert "A" "GPL" not in text
     assert "MIT" not in text, "stale MIT declaration in pyproject.toml"
 
 
@@ -165,6 +162,6 @@ def test_every_shipped_module_carries_the_spdx_tag():
             path = os.path.join(root, name)
             with open(path, encoding="utf-8") as fh:
                 head = fh.read(400)
-            if "SPDX-License-Identifier: AGPL-3.0-or-later" not in head:
+            if "SPDX-License-Identifier: GPL-3.0-or-later" not in head:
                 missing.append(os.path.relpath(path, REPO))
     assert not missing, f"{len(missing)} modules without an SPDX tag: {missing[:5]}"

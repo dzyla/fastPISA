@@ -1,7 +1,7 @@
 # fastPISA
 
 [![CI](https://github.com/dzyla/fastPISA/actions/workflows/ci.yml/badge.svg)](https://github.com/dzyla/fastPISA/actions/workflows/ci.yml)
-[![License: AGPL v3+](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
+[![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 
 Local, fast analysis of biomolecular interfaces. fastPISA is a Python
 reimplementation of [PISA](https://www.ebi.ac.uk/pdbe/pisa/) (Krissinel &
@@ -499,21 +499,15 @@ examples/                  # calibration, validation, benchmark and figure scrip
 
 ## Licence and citation
 
-**AGPL-3.0-or-later**, with an attribution term under section 7(b). In plain
-terms:
+**GPL-3.0-or-later** (see [`LICENSE`](LICENSE)). In plain terms:
 
-- Use, run, study and share it freely, including inside a company and
+- Use, run, study, modify and share it freely, including inside a company and
   commercially.
 - Distribute it or a modified version, and it must go out under this same
-  licence with source available.
-- **Run a modified version as a network service and section 13 applies:**
-  you must offer that service's users the source of your modification.
-  Hosting fastPISA as a closed service is not permitted; that clause is the
-  reason for AGPL over plain GPL.
-- Charging money is not restricted. Keeping a distributed or hosted
-  modification *closed* is.
+  licence with its source available.
 - It cannot be combined into proprietary software, or into a project whose
-  licence will not carry these terms. If you need that, ask.
+  licence is incompatible with the GPL, and then distributed. If you need
+  that, ask.
 
 Dependencies are compatible: numpy/scipy BSD, freesasa MIT, gemmi MPL-2.0.
 
@@ -522,7 +516,7 @@ has the machine-readable record. Cite the version you ran: numbers have
 changed between versions, and [`CHANGELOG.md`](CHANGELOG.md) says how and
 which results are affected. `analysis_provenance()` reports the version,
 surface backend and options of a run, which is what belongs in a methods
-section.
+section. Citation is a request, not a condition of the licence.
 
 Original PISA is © Eugene Krissinel (CCP4) and is a separate work under the
 CCP4 licence; fastPISA is an independent reimplementation containing no CCP4

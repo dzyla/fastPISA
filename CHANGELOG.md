@@ -4,6 +4,14 @@ All notable changes to fastPISA. Versions follow [semantic versioning](https://s
 a change that moves computed numbers is called out explicitly under
 **Results changed**, because a published figure may depend on it.
 
+## Unreleased
+
+### Licence
+
+- Licence changed from AGPL-3.0-or-later to GPL-3.0-or-later (the author's
+  decision). The additional section 7(b) attribution term is removed;
+  citing fastPISA remains a request, not a licence condition.
+
 ## 0.5.0 — 2026-10-04
 
 ### Results changed — read this if you used an earlier version
